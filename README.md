@@ -1,72 +1,87 @@
 # API de gestion de bibliothèque
 
-API REST développée avec **Django** et **Django REST Framework** pour gérer un catalogue de bibliothèque et les profils des lecteurs.
+API REST conçue avec Django et Django REST Framework pour organiser un catalogue de bibliothèque et les interactions des lecteurs.
 
-## Fonctionnalités présentes dans le code
+## Fonctionnalités documentées
 
-- Gestion des auteurs.
-- Gestion des livres avec titre, ISBN, année de publication et catégorie.
-- Gestion des tags associés aux livres.
+- Gestion des auteurs et des livres.
+- Organisation des livres par catégories et tags.
 - Consultation et mise à jour du profil du lecteur authentifié.
-- Gestion des livres favoris.
-- Opération d'emprunt d'un livre avec vérification de sa disponibilité.
-- Authentification JWT (obtention et renouvellement des jetons).
+- Gestion des favoris.
+- Emprunt d'un livre avec contrôle de disponibilité.
+- Authentification JWT (obtention et renouvellement de jetons).
 - Filtrage des ressources avec Django Filter.
 
 ## Technologies
 
-- Python
-- Django
-- Django REST Framework
-- Simple JWT
-- Django Filter
-- SQLite en configuration locale, avec prise en charge d'une URL de base de données via `dj-database-url`
+- Python · Django · Django REST Framework
+- Simple JWT · Django Filter
+- SQLite pour le développement local
+- Configuration de base de données par URL via `dj-database-url`
 - Gunicorn pour le serveur WSGI
 
-## Installation locale
+## Prérequis
 
-1. Cloner le dépôt :
-   ```bash
-   git clone https://github.com/faye84508-hub/bibliotheque-project.git
-   cd bibliotheque-project
-   ```
-2. Créer et activer un environnement virtuel :
-   ```bash
-   python -m venv venv
-   ```
-   Sous Windows :
-   ```bash
-   venv\\Scripts\\activate
-   ```
-3. Installer les dépendances :
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. Configurer les variables d'environnement nécessaires, puis exécuter :
-   ```bash
-   python manage.py migrate
-   python manage.py runserver
-   ```
-5. L'API est disponible localement à l'adresse http://127.0.0.1:8000/api/.
+Python compatible avec les versions indiquées dans `requirements.txt`, pip et Git.
 
-## Principales routes
+## Installation
 
-| Route | Rôle |
+```bash
+git clone https://github.com/faye84508-hub/bibliotheque-project.git
+cd bibliotheque-project
+python -m venv .venv
+```
+
+Activation sous Windows :
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Activation sous Linux/macOS :
+
+```bash
+source .venv/bin/activate
+```
+
+Installer les dépendances et initialiser la base :
+
+```bash
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+API locale : `http://127.0.0.1:8000/api/`
+
+## Routes principales
+
+| Route | Usage |
 |---|---|
-| `/api/auteurs/` | Gestion des auteurs |
-| `/api/livres/` | Gestion des livres |
-| `/api/tags/` | Gestion des tags |
-| `/api/profil/` | Consultation et mise à jour du profil |
-| `/api/profil/favoris/` | Gestion des favoris |
-| `/api/token/` | Obtention d'un jeton JWT |
-| `/api/token/refresh/` | Renouvellement d'un jeton JWT |
+| `/api/auteurs/` | Ressources auteurs |
+| `/api/livres/` | Ressources livres |
+| `/api/tags/` | Tags des livres |
+| `/api/profil/` | Profil du lecteur |
+| `/api/profil/favoris/` | Favoris du lecteur |
+| `/api/token/` | Obtention du JWT |
+| `/api/token/refresh/` | Renouvellement du JWT |
 
-Les méthodes HTTP autorisées et les permissions dépendent des vues et de la configuration DRF du projet.
+Les méthodes HTTP et permissions exactes sont définies par les vues et la configuration DRF du projet.
 
-## Configuration et sécurité
+## Sécurité et configuration
 
-Ne publiez jamais de mot de passe, de clé secrète ou de donnée personnelle. Utilisez des variables d'environnement pour les paramètres sensibles. Avant toute mise en production, vérifiez notamment les permissions, les paramètres CORS et les routes d'administration.
+- Utiliser une clé Django forte fournie par variable d'environnement.
+- Ne pas committer de fichier `.env`, base locale ou jeton.
+- Vérifier les permissions, CORS, hôtes autorisés et paramètres HTTPS avant le déploiement.
+- Utiliser des comptes de test et des données fictives pour les démonstrations.
+
+## Tests et vérifications
+
+```bash
+python manage.py check
+python manage.py test
+```
 
 ## Auteur
 
-Thérèse D. Faye
+**Thérèse Dibor Faye** · [GitHub](https://github.com/faye84508-hub)
